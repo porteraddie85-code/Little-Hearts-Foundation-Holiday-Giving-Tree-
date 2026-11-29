@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Little Hearts Giving Tree</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+:root {
+  --pink: #e8aebc;
+  --darkpink: #bc7188;
+  --cream: #fffaf3;
+  --green: #456b58;
+  --gold: #d5ad60;
+  --text: #554b4a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  text-align: center;
+}
+
+header {
+  padding: 38px 15px 12px;
+}
+
+.brand {
+  color: var(--darkpink);
+  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 7vw, 65px);
+  color: var(--green);
+  margin: 14px 0;
+}
+
+.subtitle {
+  max-width: 520px;
+  margin: auto;
+  line-height: 1.8;
+  padding: 0 15px;
+  font-size: 15px;
+}
+
+.tree-area {
+  width: min(100%, 650px);
+  margin: 25px auto 0;
+  position: relative;
+  padding: 10px;
+}
+
+.tree {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1.05;
+}
+
+.tree svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.star {
+  position: absolute;
+  top: 1%;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--gold);
+  font-size: 43px;
+  z-index: 3;
+}
+
+.ornament {
+  position: absolute;
+  width: 54px;
+  height: 54px;
+  border: 2px solid rgba(255,255,255,.8);
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 25px;
+  box-shadow: 0 3px 9px #435b4825;
+  transition: transform .2s, box-shadow .2s;
+  z-index: 4;
+}
+
+.ornament:hover {
+  transform: scale(1.17);
+  box-shadow: 0 5px 15px #435b4840;
+}
+
+.ornament.pink { background: #e9b6c5; }
+.ornament.gold { background: #e6c77f; }
+.ornament.cream { background: #fff0d9; }
+.ornament.lavender { background: #d9c5e8; }
+
+.tree-base {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 37px;
+}
+
+.instructions {
+  color: var(--darkpink);
+  font-weight: 600;
+  font-size: 14px;
+  margin: 8px 0 35px;
+}
+
+footer {
+  background: #f7e8e8;
+  padding: 30px 15px;
+  line-height: 1.8;
+  font-size: 13px;
+}
+
+footer strong {
+  color: var(--darkpink);
+}
+
+/* Gift popup */
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: rgba(47, 55, 47, .48);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal.open { display: flex; }
+
+.modal-card {
+  background: var(--cream);
+  border-radius: 25px;
+  padding: 32px 25px;
+  width: min(100%, 390px);
+  position: relative;
+  box-shadow: 0 15px 50px #0002;
+  animation: appear .2s ease-out;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.close {
+  position: absolute;
+  right: 18px;
+  top: 14px;
+  border: none;
+  background: none;
+  font-size: 26px;
+  color: #947d7d;
+  cursor: pointer;
+}
+
+.gift-icon { font-size: 52px; }
+
+.modal-card h2 {
+  font-family: 'Playfair Display', serif;
+  color: var(--green);
+  font-size: 27px;
+  margin: 12px 0;
+}
+
+.gift-price {
+  color: var(--darkpink);
+  font-size: 24px;
+  font-weight: 700;
+  margin: 15px;
+}
+
+.gift-description {
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.sponsor {
+  display: block;
+  background: var(--darkpink);
+  color: white;
+  padding: 14px;
+  border-radius: 30px;
+  margin-top: 22px;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.sponsor.disabled {
+  opacity: .5;
+  pointer-events: none;
+}
+
+.note {
+  font-size: 11px;
+  color: #938482;
+  margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">Little Hearts Foundation</div>
+  <h1>The Giving Tree</h1>
+  <p class="subtitle">
+    Every little heart deserves a little hope. 💗
+    Choose a gift from our tree and help us bring
+    comfort, joy, and encouragement to children
+    and families facing pediatric cancer.
+  </p>
+</header>
+
+<main>
+  <div class="tree-area">
+    <div class="tree" id="tree">
+
+      <div class="star">★</div>
+
+      <svg viewBox="0 0 500 530" aria-label="Illustrated Christmas tree">
+        <path d="M215 425 L285 425 L285 505 L215 505 Z"
+              fill="#A87857"/>
+
+        <path d="M250 45 L70 285 Q65 300 95 300
+                 L405 300 Q435 300 425 280 Z"
+              fill="#628B70"/>
+
+        <path d="M250 140 L35 390 Q25 410 65 410
+                 L435 410 Q475 410 455 385 Z"
+              fill="#527B61"/>
+
+        <path d="M250 235 L15 490 Q5 510 50 510
+                 L450 510 Q495 510 485 490 Z"
+              fill="#456B58"/>
+
+        <path d="M250 45 L250 510"
+              stroke="#FFFFFF" stroke-opacity=".10"
+              stroke-width="3" fill="none"/>
+      </svg>
+
+      <!-- Ornaments are added here automatically -->
+
+      <div class="tree-base">🎁 🎁 🎁</div>
+    </div>
+  </div>
+
+  <p class="instructions">
+    ✨ Tap an ornament to discover a gift ✨
+  </p>
+</main>
+
+<footer>
+  <strong>Little Hearts Foundation</strong><br>
+  Hope that small hands can hold. 💗<br>
+  Every little heart is never alone.
+</footer>
+
+<!-- Gift popup -->
+
+<div class="modal" id="modal" role="dialog"
+     aria-modal="true" aria-labelledby="giftName">
+  <div class="modal-card">
+    <button class="close" onclick="closeGift()"
+            aria-label="Close">&times;</button>
+
+    <div class="gift-icon" id="giftIcon"></div>
+    <h2 id="giftName"></h2>
+    <div class="gift-price" id="giftPrice"></div>
+    <p class="gift-description" id="giftDescription"></p>
+
+    <a id="sponsorButton" class="sponsor"
+       href="#" target="_blank"
+       rel="noopener noreferrer">
+       Sponsor This Gift 💗
+    </a>
+
+    <p class="note" id="giftNote">
+      Thank you for helping spread hope!
+    </p>
+  </div>
+</div>
+
+<script>
+
+// EDIT YOUR GIFTS AND ZEFFY LINKS HERE
+
+const gifts = [
+  {
+    name: "Cozy Blanket",
+    icon: "🧸",
+    price: "$20",
+    description: "Help bring warmth and comfort to a child.",
+    color: "pink",
+    x: 31, y: 31,
+    checkoutUrl: ""
+  },
+  {
+    name: "Art Supplies",
+    icon: "🎨",
+    price: "$12",
+    description: "Give a child the opportunity to create, imagine, and express themselves.",
+    color: "gold",
+    x: 61, y: 32,
+    checkoutUrl: ""
+  },
+  {
+    name: "Stuffed Animal",
+    icon: "🧸",
+    price: "$18",
+    description: "A soft companion to bring a little extra joy.",
+    color: "cream",
+    x: 20, y: 49,
+    checkoutUrl: ""
+  },
+  {
+    name: "Children's Book",
+    icon: "📚",
+    price: "$10",
+    description: "Share a story, spark imagination, and create a moment of escape.",
+    color: "lavender",
+    x: 75, y: 49,
+    checkoutUrl: ""
+  },
+  {
+    name: "Comfort Kit",
+    icon: "💗",
+    price: "$25",
+    description: "Help provide thoughtful comfort items for a child.",
+    color: "pink",
+    x: 38, y: 65,
+    checkoutUrl: ""
+  },
+  {
+    name: "Little Surprise",
+    icon: "🎁",
+    price: "$15",
+    description: "Help us spread a little unexpected happiness.",
+    color: "gold",
+    x: 62, y: 67,
+    checkoutUrl: ""
+  }
+];
+
+const tree = document.getElementById("tree");
+
+gifts.forEach((gift, index) => {
+  const button = document.createElement("button");
+
+  button.className = `ornament ${gift.color}`;
+  button.style.left = `${gift.x}%`;
+  button.style.top = `${gift.y}%`;
+  button.style.transform = "translate(-50%, -50%)";
+  button.innerHTML = gift.icon;
+  button.setAttribute("aria-label", `View ${gift.name}`);
+
+  button.onclick = () => openGift(index);
+
+  tree.appendChild(button);
+});
+
+function openGift(index) {
+  const gift = gifts[index];
+
+  document.getElementById("giftIcon").textContent = gift.icon;
+  document.getElementById("giftName").textContent = gift.name;
+  document.getElementById("giftPrice").textContent = gift.price;
+  document.getElementById("giftDescription").textContent =
+    gift.description;
+
+  const link = document.getElementById("sponsorButton");
+
+  if (gift.checkoutUrl) {
+    link.href = gift.checkoutUrl;
+    link.classList.remove("disabled");
+    link.textContent = "Sponsor This Gift 💗";
+  } else {
+    link.href = "#";
+    link.classList.add("disabled");
+    link.textContent = "Checkout Coming Soon";
+  }
+
+  document.getElementById("modal").classList.add("open");
+}
+
+function closeGift() {
+  document.getElementById("modal").classList.remove("open");
+}
+
+document.getElementById("modal").addEventListener("click", (event) => {
+  if (event.target.id === "modal") closeGift();
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") closeGift();
+});
+
+</script>
+
+</body>
+</html>
+
+
+
+What we have so far
