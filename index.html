@@ -27,9 +27,7 @@ body {
   text-align: center;
 }
 
-header {
-  padding: 38px 15px 12px;
-}
+header { padding: 38px 15px 12px; }
 
 .brand {
   color: var(--darkpink);
@@ -47,7 +45,7 @@ h1 {
 }
 
 .subtitle {
-  max-width: 520px;
+  max-width: 560px;
   margin: auto;
   line-height: 1.8;
   padding: 0 15px;
@@ -85,9 +83,9 @@ h1 {
 
 .ornament {
   position: absolute;
-  width: 54px;
-  height: 54px;
-  border: 2px solid rgba(255,255,255,.8);
+  width: clamp(48px, 10vw, 62px);
+  height: clamp(48px, 10vw, 62px);
+  border: 2px solid rgba(255,255,255,.85);
   border-radius: 50%;
   cursor: pointer;
   display: flex;
@@ -100,7 +98,7 @@ h1 {
 }
 
 .ornament:hover {
-  transform: scale(1.17);
+  transform: translate(-50%, -50%) scale(1.13) !important;
   box-shadow: 0 5px 15px #435b4840;
 }
 
@@ -131,21 +129,19 @@ footer {
   font-size: 13px;
 }
 
-footer strong {
-  color: var(--darkpink);
-}
+footer strong { color: var(--darkpink); }
 
-/* Gift popup */
+/* Modal */
 
 .modal {
   display: none;
   position: fixed;
   inset: 0;
   z-index: 10;
-  background: rgba(47, 55, 47, .48);
+  background: rgba(47,55,47,.55);
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: 16px;
 }
 
 .modal.open { display: flex; }
@@ -153,11 +149,13 @@ footer strong {
 .modal-card {
   background: var(--cream);
   border-radius: 25px;
-  padding: 32px 25px;
-  width: min(100%, 390px);
+  width: min(100%, 650px);
+  max-height: 90vh;
+  overflow-y: auto;
   position: relative;
   box-shadow: 0 15px 50px #0002;
   animation: appear .2s ease-out;
+  text-align: left;
 }
 
 @keyframes appear {
@@ -165,36 +163,145 @@ footer strong {
   to { opacity: 1; transform: translateY(0); }
 }
 
+.modal-content { padding: 24px; }
+
 .close {
   position: absolute;
-  right: 18px;
-  top: 14px;
+  right: 15px;
+  top: 12px;
+  z-index: 3;
   border: none;
-  background: none;
-  font-size: 26px;
-  color: #947d7d;
+  background: rgba(255,250,243,.9);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  font-size: 25px;
+  color: #806c6c;
   cursor: pointer;
 }
 
-.gift-icon { font-size: 52px; }
+.cover {
+  height: 220px;
+  border-radius: 25px 25px 0 0;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
 
-.modal-card h2 {
+.cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent, rgba(40,35,35,.25));
+  border-radius: inherit;
+}
+
+.cover-label {
+  position: absolute;
+  z-index: 1;
+  bottom: 17px;
+  left: 22px;
+  color: white;
+  font-family: 'Playfair Display', serif;
+  font-size: 29px;
+  text-shadow: 0 2px 8px #0005;
+}
+
+.section-intro {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #756765;
+  margin: 5px 0 20px;
+}
+
+.gift-list {
+  display: grid;
+  gap: 12px;
+}
+
+.gift-item {
+  background: white;
+  border: 1px solid #f0e4dc;
+  border-radius: 16px;
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.gift-number {
+  background: #f6e3e8;
+  color: var(--darkpink);
+  font-weight: 700;
+  min-width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+}
+
+.gift-info { flex: 1; }
+
+.gift-info h3 {
   font-family: 'Playfair Display', serif;
   color: var(--green);
-  font-size: 27px;
-  margin: 12px 0;
+  font-size: 17px;
+  margin: 0 0 5px;
 }
 
-.gift-price {
-  color: var(--darkpink);
-  font-size: 24px;
+.gift-info p {
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 0;
+  color: #837674;
+}
+
+.select-gift {
+  border: none;
+  background: var(--darkpink);
+  color: white;
+  padding: 10px 13px;
+  border-radius: 22px;
+  font-size: 11px;
   font-weight: 700;
-  margin: 15px;
+  cursor: pointer;
+  white-space: nowrap;
 }
 
-.gift-description {
-  font-size: 14px;
-  line-height: 1.8;
+.select-gift:hover { background: #a75e75; }
+
+.selected-gift {
+  display: none;
+  margin-top: 20px;
+  padding: 20px;
+  background: #f8e9eb;
+  border-radius: 17px;
+  text-align: center;
+}
+
+.selected-gift.show { display: block; }
+
+.selected-gift h3 {
+  font-family: 'Playfair Display', serif;
+  color: var(--green);
+  margin: 0 0 8px;
+}
+
+.selected-gift p {
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.gift-code {
+  display: inline-block;
+  background: white;
+  border-radius: 10px;
+  padding: 9px 16px;
+  color: var(--darkpink);
+  font-weight: 700;
+  margin: 8px 0;
 }
 
 .sponsor {
@@ -203,20 +310,34 @@ footer strong {
   color: white;
   padding: 14px;
   border-radius: 30px;
-  margin-top: 22px;
+  margin-top: 14px;
   text-decoration: none;
   font-weight: 700;
 }
 
-.sponsor.disabled {
-  opacity: .5;
-  pointer-events: none;
-}
+.sponsor:hover { background: #a75e75; }
 
 .note {
   font-size: 11px;
   color: #938482;
-  margin-top: 15px;
+  margin-top: 12px;
+  line-height: 1.6;
+}
+
+.back-button {
+  border: none;
+  background: none;
+  color: var(--darkpink);
+  font-weight: 700;
+  cursor: pointer;
+  padding: 10px 0;
+}
+
+@media(max-width: 480px) {
+  .gift-item { align-items: flex-start; }
+  .select-gift { padding: 9px 10px; }
+  .cover { height: 175px; }
+  .modal-content { padding: 17px; }
 }
 </style>
 </head>
@@ -243,32 +364,26 @@ footer strong {
       <svg viewBox="0 0 500 530" aria-label="Illustrated Christmas tree">
         <path d="M215 425 L285 425 L285 505 L215 505 Z"
               fill="#A87857"/>
-
         <path d="M250 45 L70 285 Q65 300 95 300
                  L405 300 Q435 300 425 280 Z"
               fill="#628B70"/>
-
         <path d="M250 140 L35 390 Q25 410 65 410
                  L435 410 Q475 410 455 385 Z"
               fill="#527B61"/>
-
         <path d="M250 235 L15 490 Q5 510 50 510
                  L450 510 Q495 510 485 490 Z"
               fill="#456B58"/>
-
         <path d="M250 45 L250 510"
               stroke="#FFFFFF" stroke-opacity=".10"
               stroke-width="3" fill="none"/>
       </svg>
-
-      <!-- Ornaments are added here automatically -->
 
       <div class="tree-base">🎁 🎁 🎁</div>
     </div>
   </div>
 
   <p class="instructions">
-    ✨ Tap an ornament to discover a gift ✨
+    ✨ Tap an ornament to explore the gifts ✨
   </p>
 </main>
 
@@ -278,150 +393,320 @@ footer strong {
   Every little heart is never alone.
 </footer>
 
-<!-- Gift popup -->
-
 <div class="modal" id="modal" role="dialog"
-     aria-modal="true" aria-labelledby="giftName">
+     aria-modal="true" aria-labelledby="categoryTitle">
   <div class="modal-card">
-    <button class="close" onclick="closeGift()"
+
+    <button class="close" onclick="closeModal()"
             aria-label="Close">&times;</button>
 
-    <div class="gift-icon" id="giftIcon"></div>
-    <h2 id="giftName"></h2>
-    <div class="gift-price" id="giftPrice"></div>
-    <p class="gift-description" id="giftDescription"></p>
+    <div class="cover" id="cover">
+      <div class="cover-label" id="coverLabel"></div>
+    </div>
 
-    <a id="sponsorButton" class="sponsor"
-       href="#" target="_blank"
-       rel="noopener noreferrer">
-       Sponsor This Gift 💗
-    </a>
+    <div class="modal-content">
+      <h2 id="categoryTitle"
+          style="font-family:'Playfair Display',serif;color:var(--green);margin:0 0 8px">
+      </h2>
 
-    <p class="note" id="giftNote">
-      Thank you for helping spread hope!
-    </p>
+      <p class="section-intro" id="categoryDescription"></p>
+
+      <div class="gift-list" id="giftList"></div>
+
+      <div class="selected-gift" id="selectedGift">
+        <h3 id="selectedName"></h3>
+        <div class="gift-code" id="selectedNumber"></div>
+        <p>
+          You've selected this gift! Continue to Zeffy to make
+          a contribution. Please enter the gift number above
+          in the gift-selection question on the donation form.
+        </p>
+
+        <a class="sponsor"
+           href="https://www.zeffy.com/en-US/donation-form/little-hearts-foundation-giving-tree-seattle-childrens"
+           target="_blank" rel="noopener noreferrer">
+          Contribute Toward This Gift 💗
+        </a>
+
+        <p class="note">
+          Contributions support the Giving Tree. Selecting a gift
+          does not reserve or purchase the item individually.
+        </p>
+      </div>
+
+      <button class="back-button" onclick="clearSelection()">
+        ← Back to all gifts
+      </button>
+    </div>
   </div>
 </div>
 
 <script>
+const zeffyUrl =
+"https://www.zeffy.com/en-US/donation-form/little-hearts-foundation-giving-tree-seattle-childrens";
 
-// EDIT YOUR GIFTS AND ZEFFY LINKS HERE
+/*
+  Replace the cover photo URLs below with your preferred
+  aesthetic category photos whenever you are ready.
+*/
 
-const gifts = [
+const categories = [
   {
-    name: "Cozy Blanket",
-    icon: "🧸",
-    price: "$20",
-    description: "Help bring warmth and comfort to a child.",
+    name: "Fidgets & Sensory Toys",
+    icon: "🫧",
     color: "pink",
-    x: 31, y: 31,
-    checkoutUrl: ""
+    x: 32, y: 30,
+    description: "Sensory-friendly gifts that offer comfort, engagement, and fun.",
+    image: "https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&w=1200&q=85",
+    gifts: [
+      {
+        number: "01",
+        name: "Fidget Tubes",
+        description: "Colorful sensory toys for hands-on play.",
+        url: "https://www.amazon.com/dp/B0CTT6W4BN/"
+      },
+      {
+        number: "02",
+        name: "Sensory Activity Boards",
+        description: "Interactive activities for exploring different textures and movements.",
+        url: "https://www.amazon.com/dp/B0CRXCSLTX/"
+      }
+    ]
   },
   {
-    name: "Art Supplies",
-    icon: "🎨",
-    price: "$12",
-    description: "Give a child the opportunity to create, imagine, and express themselves.",
-    color: "gold",
-    x: 61, y: 32,
-    checkoutUrl: ""
-  },
-  {
-    name: "Stuffed Animal",
+    name: "Baby & Toddler Gifts",
     icon: "🧸",
-    price: "$18",
-    description: "A soft companion to bring a little extra joy.",
+    color: "gold",
+    x: 68, y: 35,
+    description: "Thoughtful essentials and playful gifts for the littlest patients.",
+    image: "https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=1200&q=85",
+    gifts: [
+      {
+        number: "03",
+        name: "Pacifier Holder",
+        description: "A practical everyday baby essential.",
+        url: "https://www.amazon.com/dp/B01J42ET7Y/"
+      },
+      {
+        number: "04",
+        name: "Toy Cars",
+        description: "Little vehicles for imaginative play.",
+        url: "https://www.amazon.com/dp/B0FR4YPG7C/"
+      },
+      {
+        number: "05",
+        name: "Wooden Peg Puzzles",
+        description: "Simple, engaging puzzles for little learners.",
+        url: "https://www.amazon.com/dp/B0C7GBK8MJ/"
+      },
+      {
+        number: "06",
+        name: "Busy Board",
+        description: "Hands-on activities for curious little minds.",
+        url: "https://www.amazon.com/dp/B0HG9G9PPK/"
+      },
+      {
+        number: "07",
+        name: "Original Start Baby Pacifiers",
+        description: "A useful baby-care essential.",
+        url: "https://www.amazon.com/dp/B0CZPD6DTG/"
+      },
+      {
+        number: "08",
+        name: "Swaddles",
+        description: "Soft essentials for little ones.",
+        url: "https://www.amazon.com/dp/B0DVCGX73C/"
+      },
+      {
+        number: "09",
+        name: "Tummy Time Water Mat",
+        description: "An engaging sensory play mat.",
+        url: "https://www.amazon.com/dp/B09XHGG4B8/"
+      },
+      {
+        number: "10",
+        name: "Bouncing Musical Sensory Caterpillar Toy",
+        description: "A playful musical toy for little explorers.",
+        url: "https://www.amazon.com/dp/B0FSKMQKCQ/"
+      }
+    ]
+  },
+  {
+    name: "Young Kiddos",
+    icon: "⭐",
     color: "cream",
-    x: 20, y: 49,
-    checkoutUrl: ""
+    x: 23, y: 52,
+    description: "Fun surprises to spark imagination and bring smiles.",
+    image: "https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=1200&q=85",
+    gifts: [
+      {
+        number: "11",
+        name: "Marvel Action Characters",
+        description: "Action figures for imaginative adventures.",
+        url: "https://www.amazon.com/dp/B08TQB3CDZ/"
+      }
+    ]
   },
   {
-    name: "Children's Book",
-    icon: "📚",
-    price: "$10",
-    description: "Share a story, spark imagination, and create a moment of escape.",
-    color: "lavender",
-    x: 75, y: 49,
-    checkoutUrl: ""
-  },
-  {
-    name: "Comfort Kit",
+    name: "Teens & Tweens",
     icon: "💗",
-    price: "$25",
-    description: "Help provide thoughtful comfort items for a child.",
-    color: "pink",
-    x: 38, y: 65,
-    checkoutUrl: ""
+    color: "lavender",
+    x: 76, y: 57,
+    description: "Thoughtful gifts for older kids to enjoy and make their own.",
+    image: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=1200&q=85",
+    gifts: [
+      {
+        number: "12",
+        name: "Haircare Gift Set",
+        description: "A fun self-care gift set.",
+        url: "https://www.amazon.com/dp/B0FPFZHYN7/"
+      },
+      {
+        number: "13",
+        name: "Light Up Vanity Mirror",
+        description: "A light-up mirror for a little everyday sparkle.",
+        url: "https://www.amazon.com/dp/B09F2J4SX1/"
+      },
+      {
+        number: "14",
+        name: "Activity Book",
+        description: "An entertaining activity book for creative downtime.",
+        url: "https://www.amazon.com/dp/B093RWX7XP/"
+      }
+    ]
   },
   {
-    name: "Little Surprise",
-    icon: "🎁",
-    price: "$15",
-    description: "Help us spread a little unexpected happiness.",
-    color: "gold",
-    x: 62, y: 67,
-    checkoutUrl: ""
+    name: "LEGO & Puzzles",
+    icon: "🧩",
+    color: "pink",
+    x: 50, y: 72,
+    description: "Building sets and creative puzzles for kids who love a challenge.",
+    image: "https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=1200&q=85",
+    gifts: [
+      {
+        number: "15",
+        name: "Gingerbread AT-AT Walker LEGO Set",
+        description: "A festive LEGO building set.",
+        url: "https://www.amazon.com/dp/B0G2STSGW3/"
+      },
+      {
+        number: "16",
+        name: "Fox LEGO Set",
+        description: "A creative animal-themed building set.",
+        url: "https://www.amazon.com/dp/B0CGY3VF3K/"
+      },
+      {
+        number: "17",
+        name: "Flower LEGO Puzzle",
+        description: "A flower-themed creative building project.",
+        url: "https://www.amazon.com/dp/B0FWDVVC5G/"
+      }
+    ]
   }
 ];
 
 const tree = document.getElementById("tree");
 
-gifts.forEach((gift, index) => {
+categories.forEach((category, index) => {
   const button = document.createElement("button");
 
-  button.className = `ornament ${gift.color}`;
-  button.style.left = `${gift.x}%`;
-  button.style.top = `${gift.y}%`;
+  button.className = `ornament ${category.color}`;
+  button.style.left = `${category.x}%`;
+  button.style.top = `${category.y}%`;
   button.style.transform = "translate(-50%, -50%)";
-  button.innerHTML = gift.icon;
-  button.setAttribute("aria-label", `View ${gift.name}`);
-
-  button.onclick = () => openGift(index);
+  button.textContent = category.icon;
+  button.setAttribute("aria-label", `Explore ${category.name}`);
+  button.title = category.name;
+  button.onclick = () => openCategory(index);
 
   tree.appendChild(button);
 });
 
-function openGift(index) {
-  const gift = gifts[index];
+function openCategory(index) {
+  const category = categories[index];
 
-  document.getElementById("giftIcon").textContent = gift.icon;
-  document.getElementById("giftName").textContent = gift.name;
-  document.getElementById("giftPrice").textContent = gift.price;
-  document.getElementById("giftDescription").textContent =
-    gift.description;
+  document.getElementById("categoryTitle").textContent =
+    category.name;
 
-  const link = document.getElementById("sponsorButton");
+  document.getElementById("coverLabel").textContent =
+    category.name;
 
-  if (gift.checkoutUrl) {
-    link.href = gift.checkoutUrl;
-    link.classList.remove("disabled");
-    link.textContent = "Sponsor This Gift 💗";
-  } else {
-    link.href = "#";
-    link.classList.add("disabled");
-    link.textContent = "Checkout Coming Soon";
-  }
+  document.getElementById("categoryDescription").textContent =
+    category.description;
 
+  document.getElementById("cover").style.backgroundImage =
+    `url("${category.image}")`;
+
+  const list = document.getElementById("giftList");
+  list.innerHTML = "";
+
+  category.gifts.forEach(gift => {
+    const item = document.createElement("div");
+    item.className = "gift-item";
+
+    const number = document.createElement("div");
+    number.className = "gift-number";
+    number.textContent = gift.number;
+
+    const info = document.createElement("div");
+    info.className = "gift-info";
+
+    const name = document.createElement("h3");
+    name.textContent = gift.name;
+
+    const description = document.createElement("p");
+    description.textContent = gift.description;
+
+    info.appendChild(name);
+    info.appendChild(description);
+
+    const select = document.createElement("button");
+    select.className = "select-gift";
+    select.textContent = "Select Gift";
+    select.onclick = () => selectGift(gift);
+
+    item.appendChild(number);
+    item.appendChild(info);
+    item.appendChild(select);
+
+    list.appendChild(item);
+  });
+
+  clearSelection();
   document.getElementById("modal").classList.add("open");
 }
 
-function closeGift() {
+function selectGift(gift) {
+  document.getElementById("selectedName").textContent =
+    gift.name;
+
+  document.getElementById("selectedNumber").textContent =
+    `Gift Number: ${gift.number}`;
+
+  document.getElementById("selectedGift").classList.add("show");
+
+  document.getElementById("selectedGift").scrollIntoView({
+    behavior: "smooth",
+    block: "nearest"
+  });
+}
+
+function clearSelection() {
+  document.getElementById("selectedGift").classList.remove("show");
+}
+
+function closeModal() {
   document.getElementById("modal").classList.remove("open");
 }
 
-document.getElementById("modal").addEventListener("click", (event) => {
-  if (event.target.id === "modal") closeGift();
+document.getElementById("modal").addEventListener("click", event => {
+  if (event.target.id === "modal") closeModal();
 });
 
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") closeGift();
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeModal();
 });
-
 </script>
 
 </body>
 </html>
-
-
-
-What we have so far
